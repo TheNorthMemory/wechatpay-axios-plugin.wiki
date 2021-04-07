@@ -28,7 +28,7 @@ Decorate factory
 | config | <code>object</code> | configuration |
 | config.mchid | <code>string</code> \| <code>number</code> | The merchant ID |
 | config.serial | <code>string</code> | The serial number of the merchant certificate |
-| config.privateKey | <code>string</code> \| <code>Buffer</code> | The merchant private key certificate |
+| config.privateKey | <code>string</code> \| <code>buffer</code> | The merchant private key certificate |
 | config.certs | <code>object</code> | The wechatpay provider size configuration, `{serial: publicCert}` pair |
 | [config.secret] | <code>string</code> | The merchant secret key string |
 | [config.merchant] | <code>object</code> | The merchant certificates, more @see {import('tls').createSecureContext} |
@@ -63,7 +63,7 @@ Request the remote `pathname` by a HTTP `method` verb
 | --- | --- | --- |
 | [pathname] | <code>string</code> | The pathname string. |
 | [method] | <code>string</code> | The method string. |
-| [data] | <code>object</code> \| <code>Buffer</code> | The data. |
+| [data] | <code>object</code> \| <code>buffer</code> | The data. |
 | [config] | <code>object</code> | The config. |
 
 <a name="Decorator.defaults"></a>
@@ -120,6 +120,6 @@ Create an APIv3's client
 | config | <code>object</code> | configuration |
 | config.mchid | <code>string</code> \| <code>number</code> | The merchant ID |
 | config.serial | <code>string</code> | The serial number of the merchant certificate |
-| config.privateKey | <code>string</code> \| <code>Buffer</code> | The merchant private key certificate |
+| config.privateKey | <code>string</code> \| <code>buffer</code> | The merchant private key certificate |
 | config.certs | <code>object</code> | The wechatpay provider size configuration, `{serial: publicCert}` pair |
 

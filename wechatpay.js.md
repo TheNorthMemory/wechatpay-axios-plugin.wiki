@@ -131,7 +131,7 @@ Constructor of the magic APIv2&v3's `chain`.
 | config | <code>object</code> | configuration |
 | config.mchid | <code>string</code> \| <code>number</code> | The merchant ID |
 | config.serial | <code>string</code> | The serial number of the merchant certificate |
-| config.privateKey | <code>string</code> \| <code>Buffer</code> | The merchant private key certificate |
+| config.privateKey | <code>string</code> \| <code>buffer</code> | The merchant private key certificate |
 | config.certs | <code>object</code> | The wechatpay provider size configuration, `{serial: publicCert}` pair |
 | [config.secret] | <code>string</code> | The merchant secret key string |
 | [config.merchant] | <code>object</code> | The merchant certificates, more @see {import('tls').createSecureContext} |

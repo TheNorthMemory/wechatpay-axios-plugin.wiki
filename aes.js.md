@@ -15,10 +15,10 @@
 ## Functions
 
 <dl>
-<dt><a href="#padding">padding(thing, [optional])</a> ⇒ <code>Buffer</code></dt>
+<dt><a href="#padding">padding(thing, [optional])</a> ⇒ <code>buffer</code></dt>
 <dd><p>padding, 32 bytes/256 bits <code>secret key</code> may optional need the last block.</p>
 </dd>
-<dt><a href="#unpadding">unpadding(thing)</a> ⇒ <code>Buffer</code></dt>
+<dt><a href="#unpadding">unpadding(thing)</a> ⇒ <code>buffer</code></dt>
 <dd><p>unpadding</p>
 </dd>
 </dl>
@@ -210,11 +210,11 @@ Notes here: While turns the `setAutoPadding(true)`, it works well.
 
 <a name="padding"></a>
 
-## padding(thing, [optional]) ⇒ <code>Buffer</code>
+## padding(thing, [optional]) ⇒ <code>buffer</code>
 padding, 32 bytes/256 bits `secret key` may optional need the last block.
 
 **Kind**: global function  
-**Returns**: <code>Buffer</code> - - The PADDING tailed payload  
+**Returns**: <code>buffer</code> - - The PADDING tailed payload  
 **See**: https://tools.ietf.org/html/rfc2315#section-10.3
 <quote>
 The padding can be removed unambiguously since all input is
@@ -225,18 +225,18 @@ The padding can be removed unambiguously since all input is
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| thing | <code>string</code> \| <code>Buffer</code> |  | The input |
+| thing | <code>string</code> \| <code>buffer</code> |  | The input |
 | [optional] | <code>boolean</code> | <code>true</code> | The flag for the last padding |
 
 <a name="unpadding"></a>
 
-## unpadding(thing) ⇒ <code>Buffer</code>
+## unpadding(thing) ⇒ <code>buffer</code>
 unpadding
 
 **Kind**: global function  
-**Returns**: <code>Buffer</code> - - The PADDING wiped payload  
+**Returns**: <code>buffer</code> - - The PADDING wiped payload  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| thing | <code>string</code> \| <code>Buffer</code> | The input |
+| thing | <code>string</code> \| <code>buffer</code> | The input |
 

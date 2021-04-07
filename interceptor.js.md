@@ -11,7 +11,7 @@
 <dt><a href="#apiConfig">apiConfig</a> : <code>Object</code></dt>
 <dd><p>The wechatpay consumer side configuration</p>
 </dd>
-<dt><a href="#platformCertificates">platformCertificates</a> : <code>Object.&lt;string, (string|Buffer)&gt;</code></dt>
+<dt><a href="#platformCertificates">platformCertificates</a> : <code>Object.&lt;string, (string|buffer)&gt;</code></dt>
 <dd></dd>
 </dl>
 
@@ -45,10 +45,10 @@ The wechatpay consumer side configuration
 | --- | --- | --- |
 | mchid | <code>string</code> \| <code>number</code> | The merchant ID |
 | serial | <code>string</code> | The serial number of the merchant certificate |
-| privateKey | <code>string</code> \| <code>Buffer</code> | The merchant private key certificate |
+| privateKey | <code>string</code> \| <code>buffer</code> | The merchant private key certificate |
 | certs | [<code>platformCertificates</code>](#platformCertificates) | The wechatpay provider size configuration, `{serial: publicCert}` pair |
 
 <a name="platformCertificates"></a>
 
-## platformCertificates : <code>Object.&lt;string, (string\|Buffer)&gt;</code>
+## platformCertificates : <code>Object.&lt;string, (string\|buffer)&gt;</code>
 **Kind**: global typedef  

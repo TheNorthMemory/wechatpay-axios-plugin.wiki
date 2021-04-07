@@ -27,7 +27,7 @@ Cast the `CSV` bill.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| buffer | <code>string</code> \| <code>Buffer</code> | CSV file content. |
+| buffer | <code>string</code> \| <code>buffer</code> | CSV file content. |
 
 <a name="Formatter.castCsvLine"></a>
 

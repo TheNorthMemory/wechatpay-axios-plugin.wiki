@@ -23,7 +23,7 @@ Recommended Node Limits Version >= 12.9.0 (`oaepHash` was available), even if it
 | Param | Type | Description |
 | --- | --- | --- |
 | plaintext | <code>string</code> | Cleartext to encode. |
-| publicCertificate | <code>string</code> \| <code>Buffer</code> | A PEM encoded public certificate. |
+| publicCertificate | <code>string</code> \| <code>buffer</code> | A PEM encoded public certificate. |
 
 <a name="Rsa.decrypt"></a>
 
@@ -37,7 +37,7 @@ Recommended Node Limits Version >= 12.9.0 (`oaepHash` was available), even if it
 | Param | Type | Description |
 | --- | --- | --- |
 | ciphertext | <code>string</code> | Was previously encrypted string using the corresponding public certificate. |
-| privateKeyCertificate | <code>string</code> \| <code>Buffer</code> | A PEM encoded private key certificate. |
+| privateKeyCertificate | <code>string</code> \| <code>buffer</code> | A PEM encoded private key certificate. |
 
 <a name="Rsa.sign"></a>
 
@@ -50,7 +50,7 @@ Creates and returns a `Sign` string that uses `sha256WithRSAEncryption`.
 | Param | Type | Description |
 | --- | --- | --- |
 | message | <code>string</code> | Content will be `crypto.Sign`. |
-| privateKeyCertificate | <code>string</code> \| <code>Buffer</code> | A PEM encoded private key certificate. |
+| privateKeyCertificate | <code>string</code> \| <code>buffer</code> | A PEM encoded private key certificate. |
 
 <a name="Rsa.verify"></a>
 
@@ -64,5 +64,5 @@ Verifying the `message` with given `signature` string that uses `sha256WithRSAEn
 | --- | --- | --- |
 | message | <code>string</code> | Content will be `crypto.Verify`. |
 | signature | <code>string</code> | The base64-encoded ciphertext. |
-| publicCertificate | <code>string</code> \| <code>Buffer</code> | A PEM encoded public certificate. |
+| publicCertificate | <code>string</code> \| <code>buffer</code> | A PEM encoded public certificate. |
 
