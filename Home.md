@@ -6,5 +6,4 @@
 ## [formatter.js](formatter.js)
 ## [decorator.js](decorator.js)
 ## [transformer.js](transformer.js)
-## [interceptor.js](interceptor.js)
 ## [wechatpay.js](wechatpay.js)
