@@ -15,6 +15,8 @@ Decorate the `Axios` instance
         * [.defaults](#Decorator.defaults)
         * [.withDefaults(config)](#Decorator.withDefaults) ⇒ <code>object</code>
         * [.xmlBased(config)](#Decorator.xmlBased) ⇒ <code>AxiosInstance</code>
+        * [.requestInterceptor()](#Decorator.requestInterceptor) ⇒ <code>function</code>
+        * [.responseVerifier(certs)](#Decorator.responseVerifier) ⇒ <code>function</code>
         * [.jsonBased(config)](#Decorator.jsonBased) ⇒ <code>AxiosInstance</code>
 
 <a name="new_Decorator_new"></a>
@@ -107,6 +109,25 @@ Create an APIv2's client
 | [config.merchant.pfx] | <code>string</code> \| <code>buffer</code> | The merchant PFX or PKCS12 encoded private key and certificate chain. |
 | [config.merchant.passphrase] | <code>string</code> \| <code>buffer</code> | The merchant shared passphrase used for a single private key and/or a PFX. |
 
+<a name="Decorator.requestInterceptor"></a>
+
+### Decorator.requestInterceptor() ⇒ <code>function</code>
+APIv3's requestInterceptor
+
+**Kind**: static method of [<code>Decorator</code>](#Decorator)  
+**Returns**: <code>function</code> - Named `signer` function  
+<a name="Decorator.responseVerifier"></a>
+
+### Decorator.responseVerifier(certs) ⇒ <code>function</code>
+APIv3's responseVerifier
+
+**Kind**: static method of [<code>Decorator</code>](#Decorator)  
+**Returns**: <code>function</code> - Named as `verifier` function  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| certs | <code>object</code> | The wechatpay platform serial and certificate(s), `{serial: publicCert}` pair |
+
 <a name="Decorator.jsonBased"></a>
 
 ### Decorator.jsonBased(config) ⇒ <code>AxiosInstance</code>
@@ -121,5 +142,5 @@ Create an APIv3's client
 | config.mchid | <code>string</code> \| <code>number</code> | The merchant ID |
 | config.serial | <code>string</code> | The serial number of the merchant certificate |
 | config.privateKey | <code>string</code> \| <code>buffer</code> | The merchant private key certificate |
-| config.certs | <code>object</code> | The wechatpay provider size configuration, `{serial: publicCert}` pair |
+| config.certs | <code>object</code> | The wechatpay platform serial and certificate(s), `{serial: publicCert}` pair |
 

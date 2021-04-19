@@ -49,7 +49,7 @@ Creates and returns a `Sign` string that uses `sha256WithRSAEncryption`.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| message | <code>string</code> | Content will be `crypto.Sign`. |
+| message | <code>string</code> \| <code>buffer</code> | Content will be `crypto.Sign`. |
 | privateKeyCertificate | <code>string</code> \| <code>buffer</code> | A PEM encoded private key certificate. |
 
 <a name="Rsa.verify"></a>
@@ -62,7 +62,7 @@ Verifying the `message` with given `signature` string that uses `sha256WithRSAEn
 
 | Param | Type | Description |
 | --- | --- | --- |
-| message | <code>string</code> | Content will be `crypto.Verify`. |
+| message | <code>string</code> \| <code>buffer</code> | Content will be `crypto.Verify`. |
 | signature | <code>string</code> | The base64-encoded ciphertext. |
 | publicCertificate | <code>string</code> \| <code>buffer</code> | A PEM encoded public certificate. |
 
