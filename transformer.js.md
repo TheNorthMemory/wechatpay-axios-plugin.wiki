@@ -12,7 +12,7 @@ An Axios customizaton transform.
     * [.response](#Transformer.response)
     * [.signer(data)](#Transformer.signer) ⇒ <code>object</code>
     * [.toXml(data)](#Transformer.toXml) ⇒ <code>string</code>
-    * [.toObject(xml)](#Transformer.toObject) ⇒ <code>object</code> \| <code>buffer</code>
+    * [.toObject(xml)](#Transformer.toObject) ⇒ <code>object</code>
     * [.verifier(data)](#Transformer.verifier) ⇒ <code>object</code>
 
 <a name="Transformer.mchid"></a>
@@ -83,15 +83,15 @@ Translation the javascript's object to the XML string
 
 <a name="Transformer.toObject"></a>
 
-### Transformer.toObject(xml) ⇒ <code>object</code> \| <code>buffer</code>
+### Transformer.toObject(xml) ⇒ <code>object</code>
 Translation the XML string to the javascript's object.
 
 **Kind**: static method of [<code>Transformer</code>](#Transformer)  
-**Returns**: <code>object</code> \| <code>buffer</code> - - Parsed as object for xml, buffer for `bufferArray`  
+**Returns**: <code>object</code> - - Parsed as object for xml  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| xml | <code>string</code> \| <code>buffer</code> | XML string or `bufferArray` |
+| xml | <code>string</code> | XML string |
 
 <a name="Transformer.verifier"></a>
 

@@ -2,52 +2,7 @@
 
 <dl>
 <dt><a href="#Wechatpay">Wechatpay</a></dt>
-<dd><p>A Wechatpay APIv2&amp;v3&#39;s amazing client.</p>
-<pre><code class="language-js">const {Wechatpay} = require(&#39;wechatpay-axios-plugin&#39;)
-const wxpay = new Wechatpay({
-  mchid,
-  serial,
-  privateKey: &#39;-----BEGIN PRIVATE KEY-----&#39; + &#39;...&#39; + &#39;-----END PRIVATE KEY-----&#39;,
-  certs: {
-    &#39;serial_number&#39;: &#39;-----BEGIN CERTIFICATE-----&#39; + &#39;...&#39; + &#39;-----END CERTIFICATE-----&#39;
-  },
-  secret,
-  merchant: {
-    cert,
-    key,
-    // pfx,
-    // passphase,
-  }
-})
-
-wxpay.v2.pay.micropay({}).then(console.info).catch(console.error)
-
-wxpay.v2.secapi.pay.refund.POST({}).then(console.info).catch(console.error)
-
-wxpay.V3.Marketing.Busifavor.Stocks.post({})
-  .then(({data}) =&gt; console.info(data))
-  .catch(({response: {data}}) =&gt; console.error(data))
-
-wxpay.V3.Pay.Transactions.Native.post({})
-  .then(({data: {code_url}}) =&gt; console.info(code_url))
-  .catch(({response: {data}}) =&gt; console.error(data))
-
-;(async () =&gt; {
-  try {
-    const {data: detail} = await wxpay.V3.Pay.Transactions.Id.$transaction_id$
-      .get({params: {mchid: &#39;1230000109&#39;}, transaction_id: &#39;1217752501201407033233368018&#39;})
-    // or simple like this
-    // const {data: detail} = await wxpay.V3.Pay.Transactions.Id[&#39;{transaction_id}&#39;]
-    //   .get({params: {mchid: &#39;1230000109&#39;}, transaction_id: &#39;1217752501201407033233368018&#39;})
-    // or simple like this
-    // const {data: detail} = await wxpay.v3.pay.transactions.id[&#39;1217752501201407033233368018&#39;]
-    //   .get({params: {mchid: &#39;1230000109&#39;}})
-    console.info(detail)
-  } catch({response: {status, statusText, data}}) {
-    console.error(status, statusText, data)
-  }
-})()
-</code></pre>
+<dd><p>A WeChatPay OpenAPI v2&amp;v3&#39;s amazing client.</p>
 </dd>
 </dl>
 
@@ -61,54 +16,7 @@ wxpay.V3.Pay.Transactions.Native.post({})
 <a name="Wechatpay"></a>
 
 ## Wechatpay
-A Wechatpay APIv2&v3's amazing client.
-
-```js
-const {Wechatpay} = require('wechatpay-axios-plugin')
-const wxpay = new Wechatpay({
-  mchid,
-  serial,
-  privateKey: '-----BEGIN PRIVATE KEY-----' + '...' + '-----END PRIVATE KEY-----',
-  certs: {
-    'serial_number': '-----BEGIN CERTIFICATE-----' + '...' + '-----END CERTIFICATE-----'
-  },
-  secret,
-  merchant: {
-    cert,
-    key,
-    // pfx,
-    // passphase,
-  }
-})
-
-wxpay.v2.pay.micropay({}).then(console.info).catch(console.error)
-
-wxpay.v2.secapi.pay.refund.POST({}).then(console.info).catch(console.error)
-
-wxpay.V3.Marketing.Busifavor.Stocks.post({})
-  .then(({data}) => console.info(data))
-  .catch(({response: {data}}) => console.error(data))
-
-wxpay.V3.Pay.Transactions.Native.post({})
-  .then(({data: {code_url}}) => console.info(code_url))
-  .catch(({response: {data}}) => console.error(data))
-
-;(async () => {
-  try {
-    const {data: detail} = await wxpay.V3.Pay.Transactions.Id.$transaction_id$
-      .get({params: {mchid: '1230000109'}, transaction_id: '1217752501201407033233368018'})
-    // or simple like this
-    // const {data: detail} = await wxpay.V3.Pay.Transactions.Id['{transaction_id}']
-    //   .get({params: {mchid: '1230000109'}, transaction_id: '1217752501201407033233368018'})
-    // or simple like this
-    // const {data: detail} = await wxpay.v3.pay.transactions.id['1217752501201407033233368018']
-    //   .get({params: {mchid: '1230000109'}})
-    console.info(detail)
-  } catch({response: {status, statusText, data}}) {
-    console.error(status, statusText, data)
-  }
-})()
-```
+A WeChatPay OpenAPI v2&v3's amazing client.
 
 **Kind**: global class  
 
@@ -140,6 +48,53 @@ Constructor of the magic APIv2&v3's `chain`.
 | [config.merchant.pfx] | <code>string</code> \| <code>buffer</code> | The merchant PFX or PKCS12 encoded private key and certificate chain. |
 | [config.merchant.passphrase] | <code>string</code> \| <code>buffer</code> | The merchant shared passphrase used for a single private key and/or a PFX. |
 
+**Example**  
+```js
+const {Wechatpay} = require('wechatpay-axios-plugin');
+const wxpay = new Wechatpay({
+  mchid,
+  serial,
+  privateKey: '-----BEGIN PRIVATE KEY-----\n-FULL-OF-THE-FILE-CONTENT-\n-----END PRIVATE KEY-----',
+  certs: {
+    'serial_number': '-----BEGIN CERTIFICATE-----\n-FULL-OF-THE-FILE-CONTENT-\n-----END CERTIFICATE-----',
+  },
+  secret,
+  merchant: {
+    cert,
+    key,
+    // pfx,
+    // passphase,
+  }
+});
+
+wxpay.v2.pay.micropay({}).then(console.info).catch(console.error);
+
+wxpay.v2.secapi.pay.refund.POST({}).then(console.info).catch(console.error);
+
+wxpay.V3.Marketing.Busifavor.Stocks.post({})
+  .then(({data}) => console.info(data))
+  .catch(({response: {data}}) => console.error(data));
+
+wxpay.V3.Pay.Transactions.Native.post({})
+  .then(({data: {code_url}}) => console.info(code_url))
+  .catch(({ response: {data}}) => console.error(data));
+
+(async () => {
+  try {
+    const {data: detail} = await wxpay.V3.Pay.Transactions.Id.$transaction_id$
+      .get({params: {mchid: '1230000109'}, transaction_id: '1217752501201407033233368018'});
+    // or simple like this
+    // const {data: detail} = await wxpay.V3.Pay.Transactions.Id['{transaction_id}']
+    //   .get({params: {mchid: '1230000109'}, transaction_id: '1217752501201407033233368018'});
+    // or simple like this
+    // const {data: detail} = await wxpay.v3.pay.transactions.id['1217752501201407033233368018']
+    //   .get({params: {mchid: '1230000109'}});
+    console.info(detail);
+  } catch({response: {status, statusText, data}}) {
+    console.error(status, statusText, data);
+  }
+})();
+```
 <a name="Wechatpay.client"></a>
 
 ### Wechatpay.client
