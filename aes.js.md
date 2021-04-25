@@ -12,17 +12,6 @@
 </dd>
 </dl>
 
-## Functions
-
-<dl>
-<dt><a href="#padding">padding(thing, [optional])</a> ⇒ <code>buffer</code></dt>
-<dd><p>padding, 32 bytes/256 bits <code>secret key</code> may optional need the last block.</p>
-</dd>
-<dt><a href="#unpadding">unpadding(thing)</a> ⇒ <code>buffer</code></dt>
-<dd><p>unpadding</p>
-</dd>
-</dl>
-
 <a name="Aes"></a>
 
 ## Aes
@@ -38,6 +27,8 @@ Aes - Advanced Encryption Standard
     * [.ALGO_AES_256_GCM](#Aes.ALGO_AES_256_GCM)
     * [.ALGO_AES_256_ECB](#Aes.ALGO_AES_256_ECB)
     * [.pkcs7](#Aes.pkcs7)
+        * [.padding(thing, [optional])](#Aes.pkcs7+padding) ⇒ <code>buffer</code>
+        * [.unpadding(thing)](#Aes.pkcs7+unpadding) ⇒ <code>buffer</code>
     * [.encrypt()](#Aes.encrypt) ⇒ <code>string</code>
     * [.decrypt()](#Aes.decrypt) ⇒ <code>string</code>
 
@@ -110,6 +101,41 @@ Aes - Advanced Encryption Standard
 | Name | Type | Description |
 | --- | --- | --- |
 | pkcs7 | <code>object</code> | The PKCS7 padding/unpadding container |
+
+
+* [.pkcs7](#Aes.pkcs7)
+    * [.padding(thing, [optional])](#Aes.pkcs7+padding) ⇒ <code>buffer</code>
+    * [.unpadding(thing)](#Aes.pkcs7+unpadding) ⇒ <code>buffer</code>
+
+<a name="Aes.pkcs7+padding"></a>
+
+#### pkcs7.padding(thing, [optional]) ⇒ <code>buffer</code>
+padding, 32 bytes/256 bits `secret key` may optional need the last block.
+
+**Kind**: instance method of [<code>pkcs7</code>](#Aes.pkcs7)  
+**Summary**: The padding can be removed unambiguously since all input is
+    padded and no padding string is a suffix of another. This
+    padding method is well-defined if and only if k < 256;
+    methods for larger k are an open issue for further study.  
+**Returns**: <code>buffer</code> - - The PADDING tailed payload  
+**See**: [rfc2315](https://tools.ietf.org/html/rfc2315#section-10.3)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| thing | <code>string</code> \| <code>buffer</code> |  | The input |
+| [optional] | <code>boolean</code> | <code>true</code> | The flag for the last padding, default `true` |
+
+<a name="Aes.pkcs7+unpadding"></a>
+
+#### pkcs7.unpadding(thing) ⇒ <code>buffer</code>
+unpadding
+
+**Kind**: instance method of [<code>pkcs7</code>](#Aes.pkcs7)  
+**Returns**: <code>buffer</code> - - The PADDING wiped payload  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| thing | <code>string</code> \| <code>buffer</code> | The input |
 
 <a name="Aes.encrypt"></a>
 
@@ -207,36 +233,4 @@ Notes here: While turns the `setAutoPadding(true)`, it works well.
 | ciphertext | <code>string</code> |  | Base64-encoded ciphertext. |
 | key | <code>string</code> |  | The secret key, 32 bytes string. |
 | [iv] | <code>string</code> | <code>null</code> | The initialization vector, default is null. |
-
-<a name="padding"></a>
-
-## padding(thing, [optional]) ⇒ <code>buffer</code>
-padding, 32 bytes/256 bits `secret key` may optional need the last block.
-
-**Kind**: global function  
-**Returns**: <code>buffer</code> - - The PADDING tailed payload  
-**See**: https://tools.ietf.org/html/rfc2315#section-10.3
-<quote>
-The padding can be removed unambiguously since all input is
-    padded and no padding string is a suffix of another. This
-    padding method is well-defined if and only if k < 256;
-    methods for larger k are an open issue for further study.
-</quote>  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| thing | <code>string</code> \| <code>buffer</code> |  | The input |
-| [optional] | <code>boolean</code> | <code>true</code> | The flag for the last padding |
-
-<a name="unpadding"></a>
-
-## unpadding(thing) ⇒ <code>buffer</code>
-unpadding
-
-**Kind**: global function  
-**Returns**: <code>buffer</code> - - The PADDING wiped payload  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| thing | <code>string</code> \| <code>buffer</code> | The input |
 

@@ -1,18 +1,3 @@
-## Classes
-
-<dl>
-<dt><a href="#Wechatpay">Wechatpay</a></dt>
-<dd><p>A WeChatPay OpenAPI v2&amp;v3&#39;s amazing client.</p>
-</dd>
-</dl>
-
-## Functions
-
-<dl>
-<dt><a href="#get">get(target, property)</a> ⇒ <code>object</code></dt>
-<dd></dd>
-</dl>
-
 <a name="Wechatpay"></a>
 
 ## Wechatpay
@@ -24,6 +9,7 @@ A WeChatPay OpenAPI v2&v3's amazing client.
     * [new Wechatpay(config)](#new_Wechatpay_new)
     * [.client](#Wechatpay.client)
     * [.handler](#Wechatpay.handler)
+        * [.get(target, property)](#Wechatpay.handler+get) ⇒ <code>object</code>
     * [.normalize(str)](#Wechatpay.normalize) ⇒ <code>string</code>
     * [.compose([prefix], [suffix])](#Wechatpay.compose) ⇒ <code>Proxy</code>
     * [.chain(pathname)](#Wechatpay.chain) ⇒ <code>function</code>
@@ -115,6 +101,19 @@ wxpay.V3.Pay.Transactions.Native.post({})
 | --- | --- | --- |
 | handler | <code>object</code> | A `Getter` handler object |
 
+<a name="Wechatpay.handler+get"></a>
+
+#### handler.get(target, property) ⇒ <code>object</code>
+Object's `getter` handler
+
+**Kind**: instance method of [<code>handler</code>](#Wechatpay.handler)  
+**Returns**: <code>object</code> - - An object or object's property  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| target | <code>object</code> | The object |
+| property | <code>string</code> | The property |
+
 <a name="Wechatpay.normalize"></a>
 
 ### Wechatpay.normalize(str) ⇒ <code>string</code>
@@ -148,26 +147,9 @@ The standardized verbs(methods) are defined in all-uppercase US-ASCII letters.
 
 **Kind**: static method of [<code>Wechatpay</code>](#Wechatpay)  
 **Returns**: <code>function</code> - - Named as given `pathname` function  
-**See**: https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods  
+**See**: [https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | pathname | <code>string</code> | The pathname string. |
-
-<a name="get"></a>
-
-## get(target, property) ⇒ <code>object</code>
-**Kind**: global function  
-**Returns**: <code>object</code> - - An object or object's property  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| target | <code>object</code> | The object |
-| property | <code>string</code> | The property |
-
-**Properties**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| get | <code>function</code> | Object's `getter` handler |
 

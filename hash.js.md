@@ -2,7 +2,7 @@
 
 ## Hash
 Crypto hash functions utils.
-Specification @link https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=4_3
+[Specification](https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=4_3)
 
 **Kind**: global class  
 
@@ -12,7 +12,7 @@ Specification @link https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=4_3
     * ~~[.hmacSha256(thing, key)](#Hash.hmacSha256) ⇒ <code>string</code>~~
     * [.sha1(thing)](#Hash.sha1) ⇒ <code>string</code>
     * [.sha256(thing)](#Hash.sha256) ⇒ <code>string</code>
-    * [.sign(type, data, key)](#Hash.sign) ⇒ <code>object</code>
+    * [.sign(type, data, key)](#Hash.sign) ⇒ <code>string</code>
 
 <a name="Hash.md5"></a>
 
@@ -20,7 +20,7 @@ Specification @link https://pay.weixin.qq.com/wiki/doc/api/jsapi.php?chapter=4_3
 Calculate the input string with an optional secret `key` in MD5,
 when the `key` is Falsey, this method works as normal `MD5`.
 
-- [agency] is available since v0.4.3, spec @link https://work.weixin.qq.com/api/doc/90000/90135/90281
+- [agency] is available {@since v0.4.3}, [spec](https://work.weixin.qq.com/api/doc/90000/90135/90281)
 
 **Kind**: static method of [<code>Hash</code>](#Hash)  
 **Returns**: <code>string</code> - - data signature  
@@ -84,11 +84,11 @@ Calculate the input in SHA256.
 
 <a name="Hash.sign"></a>
 
-### Hash.sign(type, data, key) ⇒ <code>object</code>
+### Hash.sign(type, data, key) ⇒ <code>string</code>
 Utils of the data signature calculation.
 
 **Kind**: static method of [<code>Hash</code>](#Hash)  
-**Returns**: <code>object</code> - - With data signature  
+**Returns**: <code>string</code> - - The data signature.  
 
 | Param | Type | Description |
 | --- | --- | --- |

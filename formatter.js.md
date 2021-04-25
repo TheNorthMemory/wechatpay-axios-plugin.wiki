@@ -89,7 +89,7 @@ Formatting this `HTTP.request` for `Rsa.sign` input.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| method | <code>string</code> \| <code>number</code> | The merchant ID. |
+| method | <code>string</code> | The HTTP verb, must be the uppercase sting. |
 | uri | <code>string</code> | Combined string with `URL.pathname` and `URL.search`. |
 | timestamp | <code>string</code> \| <code>number</code> | The `Unix` timestamp, should be the one used in `authorization`. |
 | nonce | <code>string</code> | The `Nonce` string, should be the one used in `authorization`. |

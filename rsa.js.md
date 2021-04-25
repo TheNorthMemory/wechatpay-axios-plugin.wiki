@@ -1,3 +1,24 @@
+## Classes
+
+<dl>
+<dt><a href="#Rsa">Rsa</a></dt>
+<dd><p>Provides some methods for the RSA <code>sha256WithRSAEncryption</code> with <code>RSA_PKCS1_OAEP_PADDING</code>.</p>
+</dd>
+</dl>
+
+## Constants
+
+<dl>
+<dt><a href="#sha1">sha1</a> : <code>string</code></dt>
+<dd></dd>
+<dt><a href="#utf8">utf8</a> : <code>string</code></dt>
+<dd></dd>
+<dt><a href="#base64">base64</a> : <code>string</code></dt>
+<dd></dd>
+<dt><a href="#sha256WithRSAEncryption">sha256WithRSAEncryption</a> : <code>string</code></dt>
+<dd></dd>
+</dl>
+
 <a name="Rsa"></a>
 
 ## Rsa
@@ -66,3 +87,19 @@ Verifying the `message` with given `signature` string that uses `sha256WithRSAEn
 | signature | <code>string</code> | The base64-encoded ciphertext. |
 | publicCertificate | <code>string</code> \| <code>buffer</code> | A PEM encoded public certificate. |
 
+<a name="sha1"></a>
+
+## sha1 : <code>string</code>
+**Kind**: global constant  
+<a name="utf8"></a>
+
+## utf8 : <code>string</code>
+**Kind**: global constant  
+<a name="base64"></a>
+
+## base64 : <code>string</code>
+**Kind**: global constant  
+<a name="sha256WithRSAEncryption"></a>
+
+## sha256WithRSAEncryption : <code>string</code>
+**Kind**: global constant  
