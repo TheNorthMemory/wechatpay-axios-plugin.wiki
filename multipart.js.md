@@ -12,26 +12,40 @@ Simple and lite of `multipart/form-data` implementation, most similar to `form-d
         * [.mimeTypes](#Multipart+mimeTypes)
         * [.dashDash](#Multipart+dashDash)
         * [.boundary](#Multipart+boundary)
+        * [.EMPTY](#Multipart+EMPTY)
         * [.CRLF](#Multipart+CRLF)
         * [.data](#Multipart+data)
         * [.indices](#Multipart+indices)
+        * [.iterator](#Multipart+iterator)
         * [.toStringTag](#Multipart+toStringTag) ⇒ <code>string</code>
         * [.getBuffer()](#Multipart+getBuffer) ⇒ <code>Buffer</code>
         * [.getHeaders()](#Multipart+getHeaders) ⇒ <code>object.&lt;string, string&gt;</code>
-        * [.appendMimeTypes(things)](#Multipart+appendMimeTypes) ⇒ [<code>Multipart</code>](#Multipart)
-        * [.append(field, value, [filename])](#Multipart+append) ⇒ [<code>Multipart</code>](#Multipart)
+        * [.appendMimeTypes(things)](#Multipart+appendMimeTypes) ⇒ <code>this</code>
+        * [.append(name, value, [filename])](#Multipart+append) ⇒ <code>this</code>
+        * [.formed(name, value, [filename])](#Multipart+formed) ⇒ <code>array.&lt;Array.&lt;Buffer&gt;&gt;</code>
+        * [.set(name, value, [filename])](#Multipart+set) ⇒ <code>this</code>
+        * [.delete(name)](#Multipart+delete) ⇒ <code>this</code>
+        * [.get(name)](#Multipart+get) ⇒ <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code>
+        * [.getAll(name)](#Multipart+getAll) ⇒ <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code>
+        * [.has(name)](#Multipart+has) ⇒ <code>boolean</code>
+        * [.entries()](#Multipart+entries) ⇒ <code>Array.&lt;string, (string\|buffer\|ReadStream)&gt;</code>
+        * [.keys()](#Multipart+keys) ⇒ <code>Array.&lt;string&gt;</code>
+        * [.values()](#Multipart+values) ⇒ <code>Array.&lt;(string\|Buffer\|ReadStream)&gt;</code>
+        * [.toJSON()](#Multipart+toJSON) ⇒ <code>object.&lt;file:string, sha1:string&gt;</code>
         * [.toString()](#Multipart+toString) ⇒ <code>string</code>
-        * [.custom()](#Multipart+custom) ⇒ <code>string</code>
+        * [.flowing()](#Multipart+flowing) ⇒ <code>this</code>
+        * [.pipe(destination, [options])](#Multipart+pipe) ⇒ <code>stream.Writable</code>
     * _static_
         * [.toStringTag](#Multipart.toStringTag) ⇒ <code>string</code>
 
 <a name="new_Multipart_new"></a>
 
 ### new Multipart()
-Create a `multipart/form-data` buffer container for the meida(image/video) file uploading.
+Create a `multipart/form-data` buffer container for the media(image/video) file uploading.
 
 **Example**  
 ```js
+// buffer style
 (new Multipart())
   .append('a', 1)
   .append('b', '2')
@@ -39,6 +53,10 @@ Create a `multipart/form-data` buffer container for the meida(image/video) file 
   .append('d', JSON.stringify({}), 'any.json')
   .append('e', require('fs').readFileSync('/path/your/file.jpg'), 'file.jpg')
   .getBuffer();
+// stream style
+(new Multipart())
+  .append('f', require('fs').createReadStream('/path/your/file2.jpg'), 'file2.jpg')
+  .pipe(require('fs').createWriteStream('./file3.jpg'));
 ```
 <a name="Multipart+mimeTypes"></a>
 
@@ -73,6 +91,17 @@ Create a `multipart/form-data` buffer container for the meida(image/video) file 
 | --- | --- | --- |
 | boundary | <code>buffer</code> | The boundary buffer. |
 
+<a name="Multipart+EMPTY"></a>
+
+### multipart.EMPTY
+**Kind**: instance property of [<code>Multipart</code>](#Multipart)  
+**Read only**: true  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| EMPTY | <code>buffer</code> | An empty buffer |
+
 <a name="Multipart+CRLF"></a>
 
 ### multipart.CRLF
@@ -82,7 +111,7 @@ Create a `multipart/form-data` buffer container for the meida(image/video) file 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| dashDash | <code>buffer</code> | Double `dash` buffer |
+| CRLF | <code>buffer</code> | Double `dash` buffer |
 
 <a name="Multipart+data"></a>
 
@@ -104,8 +133,14 @@ Create a `multipart/form-data` buffer container for the meida(image/video) file 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| indices | <code>object.&lt;string, number&gt;</code> | The entities' value indices whose were in [data](#Multipart+data) |
+| indices | <code>Array.&lt;string, number&gt;</code> | The entities' value indices whose were in [data](#Multipart+data) |
 
+<a name="Multipart+iterator"></a>
+
+### multipart.iterator
+[entries](#Multipart+entries)
+
+**Kind**: instance property of [<code>Multipart</code>](#Multipart)  
 <a name="Multipart+toStringTag"></a>
 
 ### multipart.toStringTag ⇒ <code>string</code>
@@ -127,11 +162,11 @@ To retrieve the `Content-Type` multipart/form-data header
 **Returns**: <code>object.&lt;string, string&gt;</code> - - The `Content-Type` header With [boundary](#Multipart+boundary)  
 <a name="Multipart+appendMimeTypes"></a>
 
-### multipart.appendMimeTypes(things) ⇒ [<code>Multipart</code>](#Multipart)
+### multipart.appendMimeTypes(things) ⇒ <code>this</code>
 Append a customized [Multipart#mimeType](Multipart#mimeType)
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: [<code>Multipart</code>](#Multipart) - - The `Multipart` class instance self  
+**Returns**: <code>this</code> - - The `Multipart` class instance self  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -144,28 +179,148 @@ Append a customized [Multipart#mimeType](Multipart#mimeType)
 ```
 <a name="Multipart+append"></a>
 
-### multipart.append(field, value, [filename]) ⇒ [<code>Multipart</code>](#Multipart)
+### multipart.append(name, value, [filename]) ⇒ <code>this</code>
 Append data wrapped by [boundary](#Multipart+boundary)
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: [<code>Multipart</code>](#Multipart) - - The `Multipart` class instance self  
+**Returns**: <code>this</code> - - The `Multipart` class instance self  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| field | <code>string</code> | The field |
-| value | <code>string</code> \| <code>buffer</code> | The value |
-| [filename] | <code>String</code> | Optional filename, when provided, then append the `Content-Type` after of the `Content-Disposition` |
+| name | <code>string</code> | The field name |
+| value | <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code> | The value |
+| [filename] | <code>string</code> | Optional filename, when provided, then append the `Content-Type` after of the `Content-Disposition` |
 
+<a name="Multipart+formed"></a>
+
+### multipart.formed(name, value, [filename]) ⇒ <code>array.&lt;Array.&lt;Buffer&gt;&gt;</code>
+Formed a named value, a filename reported to the server, when a Buffer or FileStream is passed as the second parameter.
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>array.&lt;Array.&lt;Buffer&gt;&gt;</code> - - The part of data  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | The field name |
+| value | <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code> | The value |
+| [filename] | <code>string</code> | Optional filename, when provided, then append the `Content-Type` after of the `Content-Disposition` |
+
+<a name="Multipart+set"></a>
+
+### multipart.set(name, value, [filename]) ⇒ <code>this</code>
+Sets a new value for an existing key inside a [data](#Multipart+data) instance, or adds the key/value if it does not already exist.
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>this</code> - - The Multipart instance  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | The field name |
+| value | <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code> | The value |
+| [filename] | <code>string</code> | Optional filename, when provided, then append the `Content-Type` after of the `Content-Disposition` |
+
+<a name="Multipart+delete"></a>
+
+### multipart.delete(name) ⇒ <code>this</code>
+Deletes a key and its value(s) from a [data](#Multipart+data) instance
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>this</code> - - The Multipart instance  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | The field name |
+
+<a name="Multipart+get"></a>
+
+### multipart.get(name) ⇒ <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code>
+Returns the first value associated with a given key from within a [data](#Multipart+data) instance
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code> - value - The value  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | The field name |
+
+<a name="Multipart+getAll"></a>
+
+### multipart.getAll(name) ⇒ <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code>
+Returns all values associated with a given key from within a [data](#Multipart+data) instance
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code> - value(s) - The value(s)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | The field name |
+
+<a name="Multipart+has"></a>
+
+### multipart.has(name) ⇒ <code>boolean</code>
+Returns a boolean stating whether a [data](#Multipart+data) instance contains a certain key.
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>boolean</code> - - True for contains  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | The field name |
+
+<a name="Multipart+entries"></a>
+
+### multipart.entries() ⇒ <code>Array.&lt;string, (string\|buffer\|ReadStream)&gt;</code>
+To go through all key/value pairs contained in this [data](#Multipart+data) instance
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>Array.&lt;string, (string\|buffer\|ReadStream)&gt;</code> - - An IteratorLike key/value pairs.  
+<a name="Multipart+keys"></a>
+
+### multipart.keys() ⇒ <code>Array.&lt;string&gt;</code>
+To go through all keys contained in [data](#Multipart+data) instance
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>Array.&lt;string&gt;</code> - - An IteratorLike key array.  
+<a name="Multipart+values"></a>
+
+### multipart.values() ⇒ <code>Array.&lt;(string\|Buffer\|ReadStream)&gt;</code>
+To go through all values contained in [data](#Multipart+data) instance
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>Array.&lt;(string\|Buffer\|ReadStream)&gt;</code> - - An IteratorLike value array.  
+<a name="Multipart+toJSON"></a>
+
+### multipart.toJSON() ⇒ <code>object.&lt;file:string, sha1:string&gt;</code>
+The WeChatPay APIv3' specific, the `meta` JSON
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>object.&lt;file:string, sha1:string&gt;</code> - - The `meta{file,sha1}` information.  
 <a name="Multipart+toString"></a>
 
 ### multipart.toString() ⇒ <code>string</code>
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
 **Returns**: <code>string</code> - - FormData string  
-<a name="Multipart+custom"></a>
+<a name="Multipart+flowing"></a>
 
-### multipart.custom() ⇒ <code>string</code>
+### multipart.flowing() ⇒ <code>this</code>
+Pushing [data](#Multipart+data) into the readable BufferList
+
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>string</code> - - FormData string  
+**Returns**: <code>this</code> - - The Multipart instance  
+<a name="Multipart+pipe"></a>
+
+### multipart.pipe(destination, [options]) ⇒ <code>stream.Writable</code>
+Attaches a Writable stream to the [Multipart](#Multipart) instance
+
+**Kind**: instance method of [<code>Multipart</code>](#Multipart)  
+**Returns**: <code>stream.Writable</code> - - The destination, allowing for a chain of pipes  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| destination | <code>stream.Writable</code> |  | The destination for writing data |
+| [options] | <code>object</code> |  | Pipe options |
+| [options.end] | <code>boolean</code> | <code>true</code> | End the writer when the reader ends. Default: true. |
+
 <a name="Multipart.toStringTag"></a>
 
 ### Multipart.toStringTag ⇒ <code>string</code>
