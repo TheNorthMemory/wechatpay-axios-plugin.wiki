@@ -25,13 +25,13 @@ Simple and lite of `multipart/form-data` implementation, most similar to `form-d
         * [.formed(name, value, [filename])](#Multipart+formed) ⇒ <code>array.&lt;Array.&lt;Buffer&gt;&gt;</code>
         * [.set(name, value, [filename])](#Multipart+set) ⇒ <code>this</code>
         * [.delete(name)](#Multipart+delete) ⇒ <code>this</code>
-        * [.get(name)](#Multipart+get) ⇒ <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code>
-        * [.getAll(name)](#Multipart+getAll) ⇒ <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code>
+        * [.get(name)](#Multipart+get) ⇒ <code>Buffer</code> \| <code>ReadStream</code>
+        * [.getAll(name)](#Multipart+getAll) ⇒ <code>Buffer</code> \| <code>ReadStream</code>
         * [.has(name)](#Multipart+has) ⇒ <code>boolean</code>
-        * [.entries()](#Multipart+entries) ⇒ <code>Array.&lt;string, (string\|buffer\|ReadStream)&gt;</code>
+        * [.entries()](#Multipart+entries) ⇒ <code>Array.&lt;string, (Buffer\|ReadStream)&gt;</code>
         * [.keys()](#Multipart+keys) ⇒ <code>Array.&lt;string&gt;</code>
-        * [.values()](#Multipart+values) ⇒ <code>Array.&lt;(string\|Buffer\|ReadStream)&gt;</code>
-        * [.toJSON()](#Multipart+toJSON) ⇒ <code>object.&lt;file:string, sha1:string&gt;</code>
+        * [.values()](#Multipart+values) ⇒ <code>Array.&lt;(Buffer\|ReadStream)&gt;</code>
+        * [.toJSON()](#Multipart+toJSON) ⇒ <code>object.&lt;filename:string, sha1:string&gt;</code>
         * [.toString()](#Multipart+toString) ⇒ <code>string</code>
         * [.flowing()](#Multipart+flowing) ⇒ <code>this</code>
         * [.pipe(destination, [options])](#Multipart+pipe) ⇒ <code>stream.Writable</code>
@@ -233,11 +233,11 @@ Deletes a key and its value(s) from a [data](#Multipart+data) instance
 
 <a name="Multipart+get"></a>
 
-### multipart.get(name) ⇒ <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code>
+### multipart.get(name) ⇒ <code>Buffer</code> \| <code>ReadStream</code>
 Returns the first value associated with a given key from within a [data](#Multipart+data) instance
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code> - value - The value  
+**Returns**: <code>Buffer</code> \| <code>ReadStream</code> - value - The value  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -245,11 +245,11 @@ Returns the first value associated with a given key from within a [data](#Multip
 
 <a name="Multipart+getAll"></a>
 
-### multipart.getAll(name) ⇒ <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code>
+### multipart.getAll(name) ⇒ <code>Buffer</code> \| <code>ReadStream</code>
 Returns all values associated with a given key from within a [data](#Multipart+data) instance
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>string</code> \| <code>Buffer</code> \| <code>ReadStream</code> - value(s) - The value(s)  
+**Returns**: <code>Buffer</code> \| <code>ReadStream</code> - value(s) - The value(s)  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -269,11 +269,11 @@ Returns a boolean stating whether a [data](#Multipart+data) instance contains a 
 
 <a name="Multipart+entries"></a>
 
-### multipart.entries() ⇒ <code>Array.&lt;string, (string\|buffer\|ReadStream)&gt;</code>
+### multipart.entries() ⇒ <code>Array.&lt;string, (Buffer\|ReadStream)&gt;</code>
 To go through all key/value pairs contained in this [data](#Multipart+data) instance
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>Array.&lt;string, (string\|buffer\|ReadStream)&gt;</code> - - An IteratorLike key/value pairs.  
+**Returns**: <code>Array.&lt;string, (Buffer\|ReadStream)&gt;</code> - - An IteratorLike key/value pairs.  
 <a name="Multipart+keys"></a>
 
 ### multipart.keys() ⇒ <code>Array.&lt;string&gt;</code>
@@ -283,18 +283,18 @@ To go through all keys contained in [data](#Multipart+data) instance
 **Returns**: <code>Array.&lt;string&gt;</code> - - An IteratorLike key array.  
 <a name="Multipart+values"></a>
 
-### multipart.values() ⇒ <code>Array.&lt;(string\|Buffer\|ReadStream)&gt;</code>
+### multipart.values() ⇒ <code>Array.&lt;(Buffer\|ReadStream)&gt;</code>
 To go through all values contained in [data](#Multipart+data) instance
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>Array.&lt;(string\|Buffer\|ReadStream)&gt;</code> - - An IteratorLike value array.  
+**Returns**: <code>Array.&lt;(Buffer\|ReadStream)&gt;</code> - - An IteratorLike value array.  
 <a name="Multipart+toJSON"></a>
 
-### multipart.toJSON() ⇒ <code>object.&lt;file:string, sha1:string&gt;</code>
+### multipart.toJSON() ⇒ <code>object.&lt;filename:string, sha1:string&gt;</code>
 The WeChatPay APIv3' specific, the `meta` JSON
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>object.&lt;file:string, sha1:string&gt;</code> - - The `meta{file,sha1}` information.  
+**Returns**: <code>object.&lt;filename:string, sha1:string&gt;</code> - - The `meta{filename,sha1}` information.  
 <a name="Multipart+toString"></a>
 
 ### multipart.toString() ⇒ <code>string</code>
