@@ -31,9 +31,9 @@ Simple and lite of `multipart/form-data` implementation, most similar to `form-d
         * [.entries()](#Multipart+entries) ⇒ <code>Array.&lt;string, (Buffer\|ReadStream)&gt;</code>
         * [.keys()](#Multipart+keys) ⇒ <code>Array.&lt;string&gt;</code>
         * [.values()](#Multipart+values) ⇒ <code>Array.&lt;(Buffer\|ReadStream)&gt;</code>
-        * [.toJSON()](#Multipart+toJSON) ⇒ <code>object.&lt;filename:string, sha1:string&gt;</code>
+        * [.toJSON()](#Multipart+toJSON) ⇒ <code>object.&lt;string, string&gt;</code> \| <code>null</code>
         * [.toString()](#Multipart+toString) ⇒ <code>string</code>
-        * [.flowing()](#Multipart+flowing) ⇒ <code>this</code>
+        * [.flowing()](#Multipart+flowing) ⇒ [<code>Promise.&lt;Multipart&gt;</code>](#Multipart)
         * [.pipe(destination, [options])](#Multipart+pipe) ⇒ <code>stream.Writable</code>
     * _static_
         * [.toStringTag](#Multipart.toStringTag) ⇒ <code>string</code>
@@ -290,11 +290,11 @@ To go through all values contained in [data](#Multipart+data) instance
 **Returns**: <code>Array.&lt;(Buffer\|ReadStream)&gt;</code> - - An IteratorLike value array.  
 <a name="Multipart+toJSON"></a>
 
-### multipart.toJSON() ⇒ <code>object.&lt;filename:string, sha1:string&gt;</code>
+### multipart.toJSON() ⇒ <code>object.&lt;string, string&gt;</code> \| <code>null</code>
 The WeChatPay APIv3' specific, the `meta` JSON
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>object.&lt;filename:string, sha1:string&gt;</code> - - The `meta{filename,sha1}` information.  
+**Returns**: <code>object.&lt;string, string&gt;</code> \| <code>null</code> - - The `meta{filename,sha1}` information.  
 <a name="Multipart+toString"></a>
 
 ### multipart.toString() ⇒ <code>string</code>
@@ -302,11 +302,11 @@ The WeChatPay APIv3' specific, the `meta` JSON
 **Returns**: <code>string</code> - - FormData string  
 <a name="Multipart+flowing"></a>
 
-### multipart.flowing() ⇒ <code>this</code>
+### multipart.flowing() ⇒ [<code>Promise.&lt;Multipart&gt;</code>](#Multipart)
 Pushing [data](#Multipart+data) into the readable BufferList
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>this</code> - - The Multipart instance  
+**Returns**: [<code>Promise.&lt;Multipart&gt;</code>](#Multipart) - - The Multipart instance  
 <a name="Multipart+pipe"></a>
 
 ### multipart.pipe(destination, [options]) ⇒ <code>stream.Writable</code>
