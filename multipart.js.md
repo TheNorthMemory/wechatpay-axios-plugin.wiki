@@ -25,7 +25,7 @@ Simple and lite of `multipart/form-data` implementation, most similar to `form-d
         * [.formed(name, value, [filename])](#Multipart+formed) ⇒ <code>array.&lt;Array.&lt;Buffer&gt;&gt;</code>
         * [.set(name, value, [filename])](#Multipart+set) ⇒ <code>this</code>
         * [.delete(name)](#Multipart+delete) ⇒ <code>this</code>
-        * [.get(name)](#Multipart+get) ⇒ <code>Buffer</code> \| <code>ReadStream</code>
+        * [.get(name)](#Multipart+get) ⇒ <code>Buffer</code> \| <code>ReadStream</code> \| <code>undefined</code>
         * [.getAll(name)](#Multipart+getAll) ⇒ <code>Buffer</code> \| <code>ReadStream</code>
         * [.has(name)](#Multipart+has) ⇒ <code>boolean</code>
         * [.entries()](#Multipart+entries) ⇒ <code>Array.&lt;string, (Buffer\|ReadStream)&gt;</code>
@@ -45,7 +45,7 @@ Create a `multipart/form-data` buffer container for the media(image/video) file 
 
 **Example**  
 ```js
-// buffer style
+// buffer style(Synchronous)
 (new Multipart())
   .append('a', 1)
   .append('b', '2')
@@ -53,7 +53,7 @@ Create a `multipart/form-data` buffer container for the media(image/video) file 
   .append('d', JSON.stringify({}), 'any.json')
   .append('e', require('fs').readFileSync('/path/your/file.jpg'), 'file.jpg')
   .getBuffer();
-// stream style
+// stream style(Asynchronous)
 (new Multipart())
   .append('f', require('fs').createReadStream('/path/your/file2.jpg'), 'file2.jpg')
   .pipe(require('fs').createWriteStream('./file3.jpg'));
@@ -138,7 +138,7 @@ Create a `multipart/form-data` buffer container for the media(image/video) file 
 <a name="Multipart+iterator"></a>
 
 ### multipart.iterator
-[entries](#Multipart+entries)
+alias of [entries](#Multipart+entries)
 
 **Kind**: instance property of [<code>Multipart</code>](#Multipart)  
 <a name="Multipart+toStringTag"></a>
@@ -233,11 +233,11 @@ Deletes a key and its value(s) from a [data](#Multipart+data) instance
 
 <a name="Multipart+get"></a>
 
-### multipart.get(name) ⇒ <code>Buffer</code> \| <code>ReadStream</code>
+### multipart.get(name) ⇒ <code>Buffer</code> \| <code>ReadStream</code> \| <code>undefined</code>
 Returns the first value associated with a given key from within a [data](#Multipart+data) instance
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>Buffer</code> \| <code>ReadStream</code> - value - The value  
+**Returns**: <code>Buffer</code> \| <code>ReadStream</code> \| <code>undefined</code> - value - The value, undefined means none named key exists  
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -273,21 +273,21 @@ Returns a boolean stating whether a [data](#Multipart+data) instance contains a 
 To go through all key/value pairs contained in this [data](#Multipart+data) instance
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>Array.&lt;string, (Buffer\|ReadStream)&gt;</code> - - An IteratorLike key/value pairs.  
+**Returns**: <code>Array.&lt;string, (Buffer\|ReadStream)&gt;</code> - - An Array Iterator key/value pairs.  
 <a name="Multipart+keys"></a>
 
 ### multipart.keys() ⇒ <code>Array.&lt;string&gt;</code>
 To go through all keys contained in [data](#Multipart+data) instance
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>Array.&lt;string&gt;</code> - - An IteratorLike key array.  
+**Returns**: <code>Array.&lt;string&gt;</code> - - An Array Iterator key pairs.  
 <a name="Multipart+values"></a>
 
 ### multipart.values() ⇒ <code>Array.&lt;(Buffer\|ReadStream)&gt;</code>
 To go through all values contained in [data](#Multipart+data) instance
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>Array.&lt;(Buffer\|ReadStream)&gt;</code> - - An IteratorLike value array.  
+**Returns**: <code>Array.&lt;(Buffer\|ReadStream)&gt;</code> - - An Array Iterator value pairs.  
 <a name="Multipart+toJSON"></a>
 
 ### multipart.toJSON() ⇒ <code>object.&lt;string, string&gt;</code> \| <code>null</code>
