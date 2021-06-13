@@ -10,6 +10,9 @@
 <dt><a href="#AesEcb">AesEcb</a></dt>
 <dd><p>Aes encrypt/decrypt using <code>aes-256-ecb</code> algorithm with pkcs7padding.</p>
 </dd>
+<dt><a href="#AesCbc">AesCbc</a></dt>
+<dd><p>Aes encrypt/decrypt using <code>aes-128-cbc</code> algorithm with pkcs7padding.</p>
+</dd>
 </dl>
 
 <a name="Aes"></a>
@@ -26,6 +29,7 @@ Aes - Advanced Encryption Standard
     * [.BLOCK_SIZE](#Aes.BLOCK_SIZE)
     * [.ALGO_AES_256_GCM](#Aes.ALGO_AES_256_GCM)
     * [.ALGO_AES_256_ECB](#Aes.ALGO_AES_256_ECB)
+    * [.ALGO_AES_128_CBC](#Aes.ALGO_AES_128_CBC)
     * [.pkcs7](#Aes.pkcs7)
         * [.padding(thing, [optional])](#Aes.pkcs7+padding) ⇒ <code>buffer</code>
         * [.unpadding(thing)](#Aes.pkcs7+unpadding) ⇒ <code>buffer</code>
@@ -91,6 +95,16 @@ Aes - Advanced Encryption Standard
 | Name | Type | Description |
 | --- | --- | --- |
 | ALGO_AES_256_ECB | <code>string</code> | The `aes-256-ecb` algorithm |
+
+<a name="Aes.ALGO_AES_128_CBC"></a>
+
+### Aes.ALGO\_AES\_128\_CBC
+**Kind**: static property of [<code>Aes</code>](#Aes)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| ALGO_AES_128_CBC | <code>string</code> | The `aes-128-cbc` algorithm |
 
 <a name="Aes.pkcs7"></a>
 
@@ -233,4 +247,46 @@ Notes here: While turns the `setAutoPadding(true)`, it works well.
 | ciphertext | <code>string</code> |  | Base64-encoded ciphertext. |
 | key | <code>string</code> |  | The secret key, 32 bytes string. |
 | [iv] | <code>string</code> | <code>null</code> | The initialization vector, default is null. |
+
+<a name="AesCbc"></a>
+
+## AesCbc
+Aes encrypt/decrypt using `aes-128-cbc` algorithm with pkcs7padding.
+
+**Kind**: global class  
+
+* [AesCbc](#AesCbc)
+    * [.encrypt(plaintext, key, [iv])](#AesCbc.encrypt) ⇒ <code>string</code>
+    * [.decrypt(ciphertext, key, [iv])](#AesCbc.decrypt) ⇒ <code>string</code>
+
+<a name="AesCbc.encrypt"></a>
+
+### AesCbc.encrypt(plaintext, key, [iv]) ⇒ <code>string</code>
+Encrypts plaintext.
+
+**Kind**: static method of [<code>AesCbc</code>](#AesCbc)  
+**Returns**: <code>string</code> - Base64-encoded ciphertext.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| plaintext | <code>string</code> | Text to encode. |
+| key | <code>string</code> | The secret key, 16 bytes string. |
+| [iv] | <code>string</code> | The initialization vector, 16 bytes string. |
+
+<a name="AesCbc.decrypt"></a>
+
+### AesCbc.decrypt(ciphertext, key, [iv]) ⇒ <code>string</code>
+Decrypts ciphertext.
+Notes here: While turns the `setAutoPadding(true)`, it works well.
+            Beause the `pkcs5padding` is a subset of `pkcs7padding`.
+            Let's `unpadding` self.
+
+**Kind**: static method of [<code>AesCbc</code>](#AesCbc)  
+**Returns**: <code>string</code> - Utf-8 plaintext.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| ciphertext | <code>string</code> | Base64-encoded ciphertext. |
+| key | <code>string</code> | The secret key, 16 bytes string. |
+| [iv] | <code>string</code> | The initialization vector, 16 bytes string. |
 

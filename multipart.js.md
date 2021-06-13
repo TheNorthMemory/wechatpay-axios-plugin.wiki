@@ -27,14 +27,16 @@ Simple and lite of `multipart/form-data` implementation, most similar to `form-d
         * [.get(name)](#Multipart+get) ⇒ <code>Buffer</code> \| <code>ReadStream</code> \| <code>undefined</code>
         * [.getAll(name)](#Multipart+getAll) ⇒ <code>Array.&lt;(Buffer\|ReadStream)&gt;</code>
         * [.has(name)](#Multipart+has) ⇒ <code>boolean</code>
-        * [.entries()](#Multipart+entries) ⇒ <code>Iterator.&lt;Array.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;</code>
+        * [.entries()](#Multipart+entries) ⇒ <code>Iterator.&lt;Array.&lt;EntryTuple.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;&gt;</code>
         * [.keys()](#Multipart+keys) ⇒ <code>Iterator.&lt;(string\|undefined)&gt;</code>
         * [.values()](#Multipart+values) ⇒ <code>Iterator.&lt;(Buffer\|ReadStream)&gt;</code>
         * [.toJSON()](#Multipart+toJSON) ⇒ <code>object.&lt;string, string&gt;</code> \| <code>null</code>
-        * [.iterator()](#Multipart+iterator) ⇒ <code>Iterator.&lt;Array.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;</code>
+        * [.iterator()](#Multipart+iterator) ⇒ <code>Iterator.&lt;Array.&lt;EntryTuple.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;&gt;</code>
         * [.toString()](#Multipart+toString) ⇒ <code>string</code>
         * [.flowing()](#Multipart+flowing) ⇒ <code>Promise.&lt;this&gt;</code>
         * [.pipe(destination, [options])](#Multipart+pipe) ⇒ <code>stream.Writable</code>
+        * [.IndexTuple](#Multipart+IndexTuple) : <code>array</code>
+        * [.EntryTuple](#Multipart+EntryTuple) : <code>array</code>
     * _static_
         * [.toStringTag](#Multipart.toStringTag) ⇒ <code>string</code>
 
@@ -133,7 +135,7 @@ Create a `multipart/form-data` buffer container for the media(image/video) file 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| indices | <code>Array.&lt;Array.&lt;(string\|undefined), number&gt;&gt;</code> | The entities' value indices whose were in [data](#Multipart+data) |
+| indices | <code>Array.&lt;IndexTuple.&lt;(string\|undefined), number&gt;&gt;</code> | The entities' value indices whose were in [data](#Multipart+data) |
 
 <a name="Multipart+toStringTag"></a>
 
@@ -263,11 +265,11 @@ Returns a boolean stating whether a [data](#Multipart+data) instance contains a 
 
 <a name="Multipart+entries"></a>
 
-### multipart.entries() ⇒ <code>Iterator.&lt;Array.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;</code>
+### multipart.entries() ⇒ <code>Iterator.&lt;Array.&lt;EntryTuple.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;&gt;</code>
 To go through all key/value pairs contained in this [data](#Multipart+data) instance
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>Iterator.&lt;Array.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;</code> - - An Array Iterator key/value pairs.  
+**Returns**: <code>Iterator.&lt;Array.&lt;EntryTuple.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;&gt;</code> - - An Array Iterator key/value pairs.  
 <a name="Multipart+keys"></a>
 
 ### multipart.keys() ⇒ <code>Iterator.&lt;(string\|undefined)&gt;</code>
@@ -291,11 +293,11 @@ The WeChatPay APIv3' specific, the `meta` JSON
 **Returns**: <code>object.&lt;string, string&gt;</code> \| <code>null</code> - - The `meta{filename,sha1}` information.  
 <a name="Multipart+iterator"></a>
 
-### multipart.iterator() ⇒ <code>Iterator.&lt;Array.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;</code>
+### multipart.iterator() ⇒ <code>Iterator.&lt;Array.&lt;EntryTuple.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;&gt;</code>
 alias of [entries](#Multipart+entries)
 
 **Kind**: instance method of [<code>Multipart</code>](#Multipart)  
-**Returns**: <code>Iterator.&lt;Array.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;</code> - - An Array Iterator key/value pairs.  
+**Returns**: <code>Iterator.&lt;Array.&lt;EntryTuple.&lt;(string\|undefined), (Buffer\|ReadStream)&gt;&gt;&gt;</code> - - An Array Iterator key/value pairs.  
 <a name="Multipart+toString"></a>
 
 ### multipart.toString() ⇒ <code>string</code>
@@ -321,6 +323,34 @@ Attaches a Writable stream to the [Multipart](#Multipart) instance
 | destination | <code>stream.Writable</code> |  | The destination for writing data |
 | [options] | <code>object</code> |  | Pipe options |
 | [options.end] | <code>boolean</code> | <code>true</code> | End the writer when the reader ends. Default: true. |
+
+<a name="Multipart+IndexTuple"></a>
+
+### multipart.IndexTuple : <code>array</code>
+- two element array
+
+**Kind**: instance typedef of [<code>Multipart</code>](#Multipart)  
+**Access**: protected  
+**Properties**
+
+| Type | Description |
+| --- | --- |
+| <code>0</code> | string|undefined |
+| <code>1</code> | number |
+
+<a name="Multipart+EntryTuple"></a>
+
+### multipart.EntryTuple : <code>array</code>
+- two element array
+
+**Kind**: instance typedef of [<code>Multipart</code>](#Multipart)  
+**Access**: protected  
+**Properties**
+
+| Type | Description |
+| --- | --- |
+| <code>0</code> | string|undefined |
+| <code>1</code> | Buffer|ReadStream |
 
 <a name="Multipart.toStringTag"></a>
 
