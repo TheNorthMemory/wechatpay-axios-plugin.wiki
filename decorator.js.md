@@ -30,14 +30,14 @@ Decorate factory
 | config | <code>object</code> | configuration |
 | config.mchid | <code>string</code> \| <code>number</code> | The merchant ID |
 | config.serial | <code>string</code> | The serial number of the merchant certificate |
-| config.privateKey | <code>string</code> \| <code>buffer</code> | The merchant private key certificate |
-| config.certs | <code>object</code> | The wechatpay provider size configuration, `{serial: publicCert}` pair |
+| config.privateKey | <code>string</code> \| <code>Buffer</code> | The merchant private key certificate |
+| config.certs | <code>object</code> | The wechatpay provider size configuration, `{serial: publicKey}` pair |
 | [config.secret] | <code>string</code> | The merchant secret key string |
 | [config.merchant] | <code>object</code> | The merchant certificates, more @see {import('tls').createSecureContext} |
-| [config.merchant.cert] | <code>string</code> \| <code>buffer</code> | The merchant cert chains in PEM format |
-| [config.merchant.key] | <code>string</code> \| <code>buffer</code> | The merchant private keys in PEM format |
-| [config.merchant.pfx] | <code>string</code> \| <code>buffer</code> | The merchant PFX or PKCS12 encoded private key and certificate chain. |
-| [config.merchant.passphrase] | <code>string</code> \| <code>buffer</code> | The merchant shared passphrase used for a single private key and/or a PFX. |
+| [config.merchant.cert] | <code>string</code> \| <code>Buffer</code> | The merchant cert chains in PEM format |
+| [config.merchant.key] | <code>string</code> \| <code>Buffer</code> | The merchant private keys in PEM format |
+| [config.merchant.pfx] | <code>string</code> \| <code>Buffer</code> | The merchant PFX or PKCS12 encoded private key and certificate chain. |
+| [config.merchant.passphrase] | <code>string</code> \| <code>Buffer</code> | The merchant shared passphrase used for a single private key and/or a PFX. |
 
 <a name="Decorator+v2"></a>
 
@@ -65,7 +65,7 @@ Request the remote `pathname` by a HTTP `method` verb
 | --- | --- | --- |
 | [pathname] | <code>string</code> | The pathname string. |
 | [method] | <code>string</code> | The method string. |
-| [data] | <code>object</code> \| <code>buffer</code> | The data. |
+| [data] | <code>object</code> \| <code>Buffer</code> | The data. |
 | [config] | <code>object</code> | The config. |
 
 <a name="Decorator.defaults"></a>
@@ -104,10 +104,10 @@ Create an APIv2's client
 | [config.mchid] | <code>string</code> \| <code>number</code> | The merchant ID |
 | [config.secret] | <code>string</code> | The merchant secret key string |
 | [config.merchant] | <code>object</code> | The merchant certificates, more @see {import('tls').createSecureContext} |
-| [config.merchant.cert] | <code>string</code> \| <code>buffer</code> | The merchant cert chains in PEM format |
-| [config.merchant.key] | <code>string</code> \| <code>buffer</code> | The merchant private keys in PEM format |
-| [config.merchant.pfx] | <code>string</code> \| <code>buffer</code> | The merchant PFX or PKCS12 encoded private key and certificate chain. |
-| [config.merchant.passphrase] | <code>string</code> \| <code>buffer</code> | The merchant shared passphrase used for a single private key and/or a PFX. |
+| [config.merchant.cert] | <code>string</code> \| <code>Buffer</code> | The merchant cert chains in PEM format |
+| [config.merchant.key] | <code>string</code> \| <code>Buffer</code> | The merchant private keys in PEM format |
+| [config.merchant.pfx] | <code>string</code> \| <code>Buffer</code> | The merchant PFX or PKCS12 encoded private key and certificate chain. |
+| [config.merchant.passphrase] | <code>string</code> \| <code>Buffer</code> | The merchant shared passphrase used for a single private key and/or a PFX. |
 
 <a name="Decorator.requestInterceptor"></a>
 
@@ -126,7 +126,7 @@ APIv3's responseVerifier
 
 | Param | Type | Description |
 | --- | --- | --- |
-| certs | <code>object</code> | The wechatpay platform serial and certificate(s), `{serial: publicCert}` pair |
+| certs | <code>object</code> | The wechatpay platform serial and certificate(s), `{serial: publicKey}` pair |
 
 <a name="Decorator.jsonBased"></a>
 
@@ -141,6 +141,6 @@ Create an APIv3's client
 | config | <code>object</code> | configuration |
 | config.mchid | <code>string</code> \| <code>number</code> | The merchant ID |
 | config.serial | <code>string</code> | The serial number of the merchant certificate |
-| config.privateKey | <code>string</code> \| <code>buffer</code> | The merchant private key certificate |
-| config.certs | <code>object</code> | The wechatpay platform serial and certificate(s), `{serial: publicCert}` pair |
+| config.privateKey | <code>string</code> \| <code>Buffer</code> | The merchant private key certificate |
+| config.certs | <code>object</code> | The wechatpay platform serial and certificate(s), `{serial: publicKey}` pair |
 

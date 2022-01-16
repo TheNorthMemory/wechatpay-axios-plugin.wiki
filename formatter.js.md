@@ -27,7 +27,7 @@ Cast the `CSV` bill.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| buffer | <code>string</code> \| <code>buffer</code> | CSV file content. |
+| buffer | <code>string</code> \| <code>Buffer</code> | CSV file content. |
 
 <a name="Formatter.castCsvLine"></a>
 
@@ -47,10 +47,10 @@ Cast the `CSV` line string by the keys named object.
 <a name="Formatter.nonce"></a>
 
 ### Formatter.nonce(size) ⇒ <code>string</code>
-Generate a random string aka `nonce`, similar as `crypto.randomBytes`.
+Generate a Base62 random string aka `nonce`, similar as `crypto.randomBytes`.
 
 **Kind**: static method of [<code>Formatter</code>](#Formatter)  
-**Returns**: <code>string</code> - 62 radix random string.  
+**Returns**: <code>string</code> - - Base62 random string.  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |

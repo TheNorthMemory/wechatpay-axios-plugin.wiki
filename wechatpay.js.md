@@ -25,14 +25,14 @@ Constructor of the magic APIv2&v3's `chain`.
 | config | <code>object</code> | configuration |
 | config.mchid | <code>string</code> \| <code>number</code> | The merchant ID |
 | config.serial | <code>string</code> | The serial number of the merchant certificate |
-| config.privateKey | <code>string</code> \| <code>buffer</code> | The merchant private key certificate |
-| config.certs | <code>object</code> | The wechatpay provider size configuration, `{serial: publicCert}` pair |
+| config.privateKey | <code>string</code> \| <code>Buffer</code> | The merchant private key certificate |
+| config.certs | <code>object</code> | The wechatpay provider size configuration, `{serial: publicKey}` pair |
 | [config.secret] | <code>string</code> | The merchant secret key string |
 | [config.merchant] | <code>object</code> | The merchant certificates, more @see {import('tls').createSecureContext} |
-| [config.merchant.cert] | <code>string</code> \| <code>buffer</code> | The merchant cert chains in PEM format |
-| [config.merchant.key] | <code>string</code> \| <code>buffer</code> | The merchant private keys in PEM format |
-| [config.merchant.pfx] | <code>string</code> \| <code>buffer</code> | The merchant PFX or PKCS12 encoded private key and certificate chain. |
-| [config.merchant.passphrase] | <code>string</code> \| <code>buffer</code> | The merchant shared passphrase used for a single private key and/or a PFX. |
+| [config.merchant.cert] | <code>string</code> \| <code>Buffer</code> | The merchant cert chains in PEM format |
+| [config.merchant.key] | <code>string</code> \| <code>Buffer</code> | The merchant private keys in PEM format |
+| [config.merchant.pfx] | <code>string</code> \| <code>Buffer</code> | The merchant PFX or PKCS12 encoded private key and certificate chain. |
+| [config.merchant.passphrase] | <code>string</code> \| <code>Buffer</code> | The merchant shared passphrase used for a single private key and/or a PFX. |
 
 **Example**  
 ```js
@@ -55,22 +55,22 @@ const wxpay = new Wechatpay({
 
 wxpay.v2.pay.micropay({}).then(console.info).catch(console.error);
 
-wxpay.v2.secapi.pay.refund.POST({}).then(console.info).catch(console.error);
+wxpay.v2.secapi.pay.refund.post({}).then(console.info).catch(console.error);
 
-wxpay.V3.Marketing.Busifavor.Stocks.post({})
+wxpay.v3.marketing.busifavor.stocks.post({})
   .then(({data}) => console.info(data))
   .catch(({response: {data}}) => console.error(data));
 
-wxpay.V3.Pay.Transactions.Native.post({})
+wxpay.v3.pay.transactions.native.post({})
   .then(({data: {code_url}}) => console.info(code_url))
   .catch(({ response: {data}}) => console.error(data));
 
 (async () => {
   try {
-    const {data: detail} = await wxpay.V3.Pay.Transactions.Id.$transaction_id$
+    const {data: detail} = await wxpay.v3.pay.transactions.id.$transaction_id$
       .get({params: {mchid: '1230000109'}, transaction_id: '1217752501201407033233368018'});
     // or simple like this
-    // const {data: detail} = await wxpay.V3.Pay.Transactions.Id['{transaction_id}']
+    // const {data: detail} = await wxpay.v3.pay.transactions.id['{transaction_id}']
     //   .get({params: {mchid: '1230000109'}, transaction_id: '1217752501201407033233368018'});
     // or simple like this
     // const {data: detail} = await wxpay.v3.pay.transactions.id['1217752501201407033233368018']
