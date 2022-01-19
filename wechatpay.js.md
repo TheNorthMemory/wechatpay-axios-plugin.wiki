@@ -23,7 +23,7 @@ Constructor of the magic APIv2&v3's `chain`.
 | Param | Type | Description |
 | --- | --- | --- |
 | config | <code>object</code> | configuration |
-| config.mchid | <code>string</code> \| <code>number</code> | The merchant ID |
+| config.mchid | <code>string</code> | The merchant ID |
 | config.serial | <code>string</code> | The serial number of the merchant certificate |
 | config.privateKey | <code>string</code> \| <code>Buffer</code> | The merchant private key certificate |
 | config.certs | <code>object</code> | The wechatpay provider size configuration, `{serial: publicKey}` pair |

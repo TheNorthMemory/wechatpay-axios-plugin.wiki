@@ -7,8 +7,8 @@ Provides easy used methods using in this project.
 
 * [Formatter](#Formatter)
     * [.castCsvBill(buffer)](#Formatter.castCsvBill) ⇒ <code>object</code>
-    * [.castCsvLine(row, keys, skipFirstChar, separator)](#Formatter.castCsvLine) ⇒ <code>object</code>
-    * [.nonce(size)](#Formatter.nonce) ⇒ <code>string</code>
+    * [.castCsvLine(row, [keys], [skipFirstChar], [separator])](#Formatter.castCsvLine) ⇒ <code>object</code>
+    * [.nonce([size])](#Formatter.nonce) ⇒ <code>string</code>
     * [.timestamp()](#Formatter.timestamp) ⇒ <code>number</code>
     * [.authorization(mchid, nonce, signature, timestamp, serial)](#Formatter.authorization) ⇒ <code>string</code>
     * [.request(method, uri, timestamp, nonce, body)](#Formatter.request) ⇒ <code>string</code>
@@ -31,7 +31,7 @@ Cast the `CSV` bill.
 
 <a name="Formatter.castCsvLine"></a>
 
-### Formatter.castCsvLine(row, keys, skipFirstChar, separator) ⇒ <code>object</code>
+### Formatter.castCsvLine(row, [keys], [skipFirstChar], [separator]) ⇒ <code>object</code>
 Cast the `CSV` line string by the keys named object.
 
 **Kind**: static method of [<code>Formatter</code>](#Formatter)  
@@ -40,13 +40,13 @@ Cast the `CSV` line string by the keys named object.
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
 | row | <code>string</code> |  | CSV line. |
-| keys | <code>array</code> |  | CSV headers. |
-| skipFirstChar | <code>string</code> | <code>true</code> | Skip the first character of the CSV line, default is true. |
-| separator | <code>string</code> | <code>&quot;,&#x60;&quot;</code> | Split separator, default is ',`' (two chars). |
+| [keys] | <code>Array.&lt;string&gt;</code> |  | CSV headers. |
+| [skipFirstChar] | <code>boolean</code> | <code>true</code> | Skip the first character of the CSV line, default is true. |
+| [separator] | <code>string</code> | <code>&quot;&#x27;,&#x60;&#x27;&quot;</code> | Split separator, default is ',`' (two chars). |
 
 <a name="Formatter.nonce"></a>
 
-### Formatter.nonce(size) ⇒ <code>string</code>
+### Formatter.nonce([size]) ⇒ <code>string</code>
 Generate a Base62 random string aka `nonce`, similar as `crypto.randomBytes`.
 
 **Kind**: static method of [<code>Formatter</code>](#Formatter)  
@@ -54,7 +54,7 @@ Generate a Base62 random string aka `nonce`, similar as `crypto.randomBytes`.
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| size | <code>number</code> | <code>32</code> | Nonce string length, default is 32 bytes. |
+| [size] | <code>number</code> | <code>32</code> | Nonce string length, default is 32 bytes. |
 
 <a name="Formatter.timestamp"></a>
 
